@@ -1,31 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>To: Emily 🎄 平安夜快樂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>給 Emily 的平安夜小卡 🎄</title>
+
+  <!-- WhatsApp / Open Graph 分享預覽卡片 -->
+  <meta property="og:title" content="平安夜快樂 ✨ 給 Emily 的聖誕小卡" />
+  <meta property="og:description" content="整咗張好簡單嘅聖誕小卡畀你，得閒撳開睇吓呀 🎄" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FBF7F0" />
 
   <style>
     :root {
-      --bg-cream: #FAF6F0;
-      --bg-ivory: #F4EDE2;
-      --pine-dark: #2F4F4F;
-      --pine: #3B5E4E;
-      --pine-soft: #E9F0EC;
-      --gold: #C8A464;
-      --gold-light: #EFE4CE;
-      --gold-dark: #A68346;
-      --terracotta: #B55D4C;
-      --terracotta-soft: #F7ECE9;
-      --text-main: #2F3E3A;
-      --text-soft: #5C6B66;
-      --card-bg: rgba(255, 253, 249, 0.94);
-      --card-border: rgba(200, 164, 100, 0.34);
-      --shadow-warm: 0 18px 40px rgba(47, 79, 79, 0.08), 0 4px 12px rgba(200, 164, 100, 0.08);
-      --safe-top: env(safe-area-inset-top, 16px);
-      --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --bg-cream: #FBF7F0;
+      --card-white: #FFFFFF;
+      --pine: #2F4F3E;
+      --pine-soft: #EBF1EC;
+      --gold: #C29A5B;
+      --gold-soft: #F7F1E3;
+      --terracotta: #B86B52;
+      --text-main: #3A322C;
+      --text-muted: #766B62;
+      --border-soft: rgba(194, 154, 91, 0.28);
+      --shadow: 0 12px 32px rgba(47, 79, 62, 0.08);
     }
 
     * {
@@ -33,959 +31,564 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
     }
 
     html, body {
-      width: 100%;
+      min-height: 100%;
       min-height: 100dvh;
-      overflow-x: hidden;
-      font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: radial-gradient(circle at top, #FFFDF9 0%, #F6EFE2 100%);
       color: var(--text-main);
-      background: linear-gradient(168deg, var(--bg-cream) 0%, #F7F1E7 55%, var(--bg-ivory) 100%);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      overflow-x: hidden;
     }
 
-    /* Subtle Falling Snow Canvas */
-    #snow-canvas {
+    body {
+      padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* 飄雪層 */
+    #snow-container {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Subtle Ambient Warm Glows */
-    .ambient-glow {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(65px);
-      pointer-events: none;
+      overflow: hidden;
       z-index: 0;
-      opacity: 0.45;
-    }
-    .glow-1 {
-      width: 240px;
-      height: 240px;
-      background: #E8DCC4;
-      top: -60px;
-      left: -60px;
-    }
-    .glow-2 {
-      width: 260px;
-      height: 260px;
-      background: #DDE6E0;
-      bottom: -80px;
-      right: -70px;
     }
 
-    /* Floating Sound Toggle Button */
-    .sound-btn {
-      position: fixed;
-      top: calc(var(--safe-top) + 12px);
-      right: 16px;
-      z-index: 60;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(200, 164, 100, 0.45);
-      background: rgba(255, 253, 249, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--pine);
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(47, 79, 79, 0.1);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .sound-btn:active {
-      transform: scale(0.92);
-    }
-
-    /* Main Container for iPhone vertical layout */
-    .app-wrapper {
-      position: relative;
-      z-index: 10;
-      min-height: 100dvh;
-      width: 100%;
-      max-width: 430px;
-      margin: 0 auto;
-      padding: calc(var(--safe-top) + 28px) 18px calc(var(--safe-bottom) + 28px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ================= 1. OPENING COVER SCREEN ================= */
-    #cover-view {
-      width: 100%;
-      min-height: calc(100dvh - 90px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    #cover-view.hidden {
-      opacity: 0;
-      transform: scale(0.95) translateY(-14px);
-      pointer-events: none;
+    .snowflake {
       position: absolute;
+      top: -12px;
+      color: rgba(194, 154, 91, 0.45);
+      user-select: none;
+      animation: fall linear infinite;
     }
 
-    .cover-pill {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: var(--pine-soft);
-      border: 1px solid rgba(59, 94, 78, 0.2);
-      color: var(--pine);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+    @keyframes fall {
+      to {
+        transform: translateY(105dvh) rotate(360deg);
+      }
     }
 
-    .cover-title {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--pine-dark);
-      letter-spacing: 0.8px;
-      margin-bottom: 8px;
-    }
-
-    .cover-subtitle {
-      font-size: 15.5px;
-      color: var(--text-soft);
-      line-height: 1.6;
-      margin-bottom: 32px;
-    }
-
-    /* Cute Illustrated Christmas Card / Envelope (No Hearts) */
-    .envelope-btn {
-      position: relative;
-      width: 230px;
-      height: 162px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 30px;
-      animation: envFloat 3s ease-in-out infinite;
-    }
-    .envelope-btn:active {
-      transform: scale(0.96);
-    }
-    .envelope-btn.opening {
-      animation: none;
-    }
-    .env-svg {
+    /* 主容器 */
+    .wrapper {
       width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 16px 26px rgba(47, 79, 79, 0.14));
-      overflow: visible;
-    }
-    #env-flap {
-      transform-origin: 115px 18px;
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .envelope-btn.opening #env-flap {
-      transform: rotateX(165deg);
-    }
-    #env-letter {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
-    }
-    .envelope-btn.opening #env-letter {
-      transform: translateY(-48px);
-    }
-    #env-seal {
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .envelope-btn.opening #env-seal {
-      opacity: 0;
-      transform: scale(0.5);
+      max-width: 420px;
+      position: relative;
+      z-index: 2;
     }
 
-    @keyframes envFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    /* 音樂開關 */
+    .music-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 10;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--pine);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(47, 79, 62, 0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 封面卡片 */
+    .cover {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 40px 24px 36px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .cover.hidden {
+      display: none;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .tree-icon {
+      font-size: 56px;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: gentleSway 3.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .cover h1 {
+      font-size: 24px;
+      line-height: 1.4;
+      color: var(--pine);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .cover p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 28px;
     }
 
     .open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 13px 30px;
-      border-radius: 999px;
+      width: 100%;
       border: none;
-      background: linear-gradient(135deg, var(--pine) 0%, var(--pine-dark) 100%);
-      color: #FFFDF9;
-      font-family: inherit;
+      border-radius: 16px;
+      background: var(--pine);
+      color: #FFFFFF;
       font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.5px;
-      box-shadow: 0 10px 24px rgba(47, 79, 79, 0.22);
+      padding: 15px 20px;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(47, 79, 62, 0.2);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
+
     .open-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.98);
+      opacity: 0.92;
     }
 
-    /* ================= 2. INSIDE CARD CONTENT ================= */
-    #card-view {
-      width: 100%;
+    /* 內頁卡片 */
+    .card {
       display: none;
-      flex-direction: column;
-      gap: 18px;
-      opacity: 0;
-      transform: translateY(22px) scale(0.98);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #card-view.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 28px 22px 26px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.55s ease forwards;
     }
 
-    .card-surface {
-      width: 100%;
-      border-radius: 26px;
-      padding: 26px 20px 24px;
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-warm);
-      position: relative;
-      overflow: hidden;
-    }
-    /* Delicate top gold accent bar */
-    .card-surface::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--pine), var(--gold), var(--terracotta));
-      opacity: 0.75;
+    .card.visible {
+      display: block;
     }
 
-    .header-wrap {
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border-soft);
     }
-    .header-badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--gold-light);
-      border: 1px solid rgba(200, 164, 100, 0.35);
-      color: var(--gold-dark);
+
+    .card-header .to {
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-    .header-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--pine-dark);
-      letter-spacing: 0.5px;
-    }
-
-    .main-message {
-      font-size: 15.8px;
-      line-height: 2.05;
-      color: var(--text-main);
-      text-align: center;
-      letter-spacing: 0.25px;
-      padding: 4px 4px;
-    }
-    .linden-highlight {
-      color: var(--pine);
-      font-weight: 700;
-      background: linear-gradient(transparent 64%, #DCEAE3 64%);
-      padding: 0 3px;
-      border-radius: 3px;
-    }
-
-    /* Clean Gold Divider with Star */
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 22px 0 18px;
       color: var(--gold);
-      font-size: 12px;
-    }
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(200, 164, 100, 0.5), transparent);
-    }
-
-    /* ================= 3. THREE INTERACTIVE ORNAMENTS ================= */
-    .ornaments-hint {
-      text-align: center;
-      font-size: 13.5px;
       font-weight: 600;
-      color: var(--text-soft);
-      margin-bottom: 14px;
-    }
-
-    .ornaments-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-top: 8px;
-    }
-
-    .ornament-item {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #FCF9F4;
-      border: 1.5px solid rgba(200, 164, 100, 0.35);
-      border-radius: 20px;
-      padding: 14px 6px 12px;
-      cursor: pointer;
-      color: var(--pine-dark);
-      transform-origin: top center;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    /* Hanging string */
-    .ornament-item::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      width: 1.5px;
-      height: 10px;
-      background: var(--gold);
-    }
-    .ornament-item::after {
-      content: "";
-      position: absolute;
-      top: -14px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: var(--bg-cream);
-    }
-
-    .ornament-item:active {
-      transform: scale(0.93);
-    }
-    .ornament-item.opened {
-      background: var(--pine-soft);
-      border-color: rgba(59, 94, 78, 0.35);
-    }
-    .ornament-item.active {
-      background: #FFFDF8;
-      border-color: var(--terracotta);
-      box-shadow: 0 0 0 3px rgba(181, 93, 76, 0.16), 0 8px 18px rgba(47, 79, 79, 0.1);
-      transform: translateY(-4px);
-    }
-    .ornament-item.bounce {
-      animation: ornamentBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes ornamentBounce {
-      0% { transform: scale(0.9) translateY(0); }
-      55% { transform: scale(1.06) translateY(-6px); }
-      100% { transform: scale(1) translateY(-4px); }
-    }
-
-    .ornament-icon {
-      font-size: 28px;
-      line-height: 1;
+      letter-spacing: 0.06em;
       margin-bottom: 6px;
     }
-    .ornament-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--pine-dark);
-      white-space: nowrap;
-      text-align: center;
-    }
-    .opened-dot {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--terracotta);
-      opacity: 0;
-      transform: scale(0);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .ornament-item.opened .opened-dot {
-      opacity: 1;
-      transform: scale(1);
+
+    .card-header h2 {
+      font-size: 22px;
+      color: var(--pine);
+      line-height: 1.35;
     }
 
-    /* Revealed Message Bubble */
     .message-box {
-      min-height: 78px;
-      padding: 15px 16px;
+      background: var(--bg-cream);
       border-radius: 18px;
-      background: linear-gradient(135deg, #FBF6EE 0%, #F4ECE1 100%);
-      border: 1.5px solid rgba(200, 164, 100, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 18px 16px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
       text-align: center;
-      font-size: 14.8px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* 3 個互動吊飾 */
+    .ornaments {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .ornament {
+      border: 1px solid var(--border-soft);
+      background: #FFFEFC;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .ornament:active {
+      transform: scale(0.99);
+    }
+
+    .ornament.opened {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .ornament-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .ornament-hint {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .ornament-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(194, 154, 91, 0.35);
+      font-size: 14px;
       line-height: 1.7;
       color: var(--text-main);
     }
-    .message-box.pop {
-      animation: bubblePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes bubblePop {
-      0% { transform: scale(0.95); opacity: 0.55; }
-      100% { transform: scale(1); opacity: 1; }
+
+    .ornament.opened .ornament-body {
+      display: block;
+      animation: fadeUp 0.3s ease;
     }
 
-    .progress-note {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-soft);
+    .ornament.opened .ornament-hint {
+      display: none;
     }
 
-    /* ================= 4. CLOSING MEETUP SECTION ================= */
-    .meetup-card {
-      width: 100%;
-      border-radius: 26px;
-      padding: 24px 20px;
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      box-shadow: var(--shadow-warm);
+    /* 結尾互動區 */
+    .cta-box {
+      background: var(--pine-soft);
+      border-radius: 20px;
+      padding: 18px 16px;
       text-align: center;
     }
 
-    .meetup-text {
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.85;
-      color: var(--pine-dark);
-      margin-bottom: 18px;
-    }
-    .date-tag {
-      display: inline-block;
-      padding: 1px 8px;
-      border-radius: 7px;
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-      font-weight: 700;
+    .cta-box p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--pine);
+      margin-bottom: 14px;
+      font-weight: 500;
     }
 
-    .meetup-buttons {
+    .cta-buttons {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .reply-btn {
+    .wa-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
       width: 100%;
       padding: 13px 16px;
-      border-radius: 999px;
-      font-family: inherit;
+      border-radius: 14px;
+      text-decoration: none;
       font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .reply-btn:active {
-      transform: scale(0.96);
-    }
-    .reply-btn.primary {
-      background: linear-gradient(135deg, var(--pine) 0%, var(--pine-dark) 100%);
-      color: #FFFDF9;
-      box-shadow: 0 8px 20px rgba(47, 79, 79, 0.2);
-    }
-    .reply-btn.secondary {
-      background: #FFFDF9;
-      color: var(--pine-dark);
-      border-color: rgba(59, 94, 78, 0.35);
-    }
-
-    /* Inline Confirmation Card */
-    .reply-card {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--pine-soft);
-      border: 1px solid rgba(59, 94, 78, 0.22);
-      color: var(--pine-dark);
-      font-size: 14.5px;
       font-weight: 600;
-      line-height: 1.65;
-      display: none;
-      animation: bubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .reply-card.show {
-      display: block;
-    }
-    .reply-card.warm {
-      background: var(--gold-light);
-      border-color: rgba(200, 164, 100, 0.4);
-      color: var(--text-main);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .footer-signature {
+    .wa-btn:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .wa-btn.primary {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .wa-btn.secondary {
+      background: #FFFFFF;
+      color: var(--pine);
+      border: 1px solid rgba(47, 79, 62, 0.25);
+    }
+
+    .footer-note {
       text-align: center;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--gold-dark);
-      letter-spacing: 1px;
-      padding: 6px 0 2px;
-    }
-
-    /* Gentle Gold / Snow Sparkle Particles */
-    .sparkle-particle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 150;
-      will-change: transform, opacity;
-      animation: sparkleFly 1.3s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
-    }
-    @keyframes sparkleFly {
-      0% {
-        transform: translate(0, 0) scale(0.5) rotate(0deg);
-        opacity: 1;
-      }
-      75% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot));
-        opacity: 0;
-      }
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <!-- Subtle Ambient Glows -->
-  <div class="ambient-glow glow-1" aria-hidden="true"></div>
-  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div id="snow-container" aria-hidden="true"></div>
 
-  <!-- Gentle Falling Snow Canvas -->
-  <canvas id="snow-canvas"></canvas>
+  <button type="button" class="music-btn" id="musicToggle" aria-label="切換背景音樂">
+    <span id="musicIcon">🎵</span>
+    <span id="musicLabel">開聲</span>
+  </button>
 
-  <!-- Floating Music Box Toggle -->
-  <button id="sound-toggle" class="sound-btn" type="button" aria-label="開啟或關閉聖誕音樂">🔇</button>
-
-  <main class="app-wrapper">
-    <!-- 1. OPENING COVER SCREEN -->
-    <section id="cover-view">
-      <div class="cover-pill">Christmas Eve</div>
-      <h1 class="cover-title">To: Emily</h1>
-      <p class="cover-subtitle">平安夜快樂 🎄 整咗張聖誕小卡畀你</p>
-
-      <button id="envelope-btn" class="envelope-btn" type="button" aria-label="拆開聖誕卡">
-        <svg class="env-svg" viewBox="0 0 230 162" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Back of envelope -->
-          <rect x="8" y="18" width="214" height="134" rx="18" fill="#E3D7C3" />
-          <!-- Inner festive card peeking out -->
-          <g id="env-letter">
-            <rect x="24" y="28" width="182" height="110" rx="12" fill="#FFFDF9" stroke="#D5C2A1" stroke-width="2" />
-            <!-- Minimal pine tree motif -->
-            <path d="M115 44 L103 62 H127 L115 44Z" fill="#3B5E4E" />
-            <path d="M115 53 L100 73 H130 L115 53Z" fill="#2F4F4F" />
-            <rect x="112" y="73" width="6" height="6" rx="1" fill="#A68346" />
-            <circle cx="115" cy="42" r="2.5" fill="#C8A464" />
-            <line x1="72" y1="92" x2="158" y2="92" stroke="#E2D6C1" stroke-width="3" stroke-linecap="round" />
-            <line x1="88" y1="104" x2="142" y2="104" stroke="#E2D6C1" stroke-width="3" stroke-linecap="round" />
-          </g>
-          <!-- Front Pocket Left & Right -->
-          <path d="M8 32 L115 98 L8 144 Z" fill="#EFE7D9" />
-          <path d="M222 32 L115 98 L222 144 Z" fill="#EAE0CF" />
-          <!-- Front Pocket Bottom -->
-          <path d="M8 144 C8 148.4 11.6 152 16 152 H214 C218.4 152 222 148.4 222 144 L115 82 L8 144 Z" fill="#F7F1E7" />
-          <!-- Top Flap -->
-          <path id="env-flap" d="M16 18 H214 C218.4 18 222 21.6 222 26 L115 98 L8 26 C8 21.6 11.6 18 16 18 Z" fill="#DDD0B8" />
-          <!-- Gold Star Wax Seal -->
-          <g id="env-seal">
-            <circle cx="115" cy="88" r="19" fill="#B55D4C" stroke="#FAF6F0" stroke-width="3" />
-            <path d="M115 78 L117.7 84.3 L124.5 85 L119.3 89.5 L120.8 96.2 L115 92.6 L109.2 96.2 L110.7 89.5 L105.5 85 L112.3 84.3 Z" fill="#FAF6F0" />
-          </g>
-        </svg>
-      </button>
-
-      <button id="open-btn" class="open-btn" type="button">拆開聖誕卡 ✨</button>
+  <main class="wrapper">
+    <!-- 封面 -->
+    <section class="cover" id="coverSection">
+      <div class="badge">DECEMBER 24 • 2026</div>
+      <div class="tree-icon">🎄</div>
+      <h1>平安夜快樂 ✨</h1>
+      <p>整咗張簡單嘅聖誕小卡畀你<br />得閒就撳開睇吓呀</p>
+      <button type="button" class="open-btn" id="openCardBtn">打開聖誕小卡</button>
     </section>
 
-    <!-- 2. INSIDE CARD CONTENT -->
-    <section id="card-view" aria-live="polite">
-      <article class="card-surface">
-        <div class="header-wrap">
-          <div class="header-badge">平安夜快樂 🎄</div>
-          <h2 class="header-title">提前祝你聖誕快樂</h2>
+    <!-- 內頁 -->
+    <section class="card" id="cardSection" aria-live="polite">
+      <div class="card-header">
+        <div class="to">TO: EMILY</div>
+        <h2>平安夜快樂，提前祝你聖誕快樂 🎄</h2>
+      </div>
+
+      <div class="message-box">
+        希望嗰份來自德國嘅菩提花香氣，可以幫你趕走失眠，<br /><br />
+        願你新一年日日都咁開心、順順利利，所有美好嘅事都會搵上你。
+      </div>
+
+      <div class="section-title">撳開下面 3 個小吊飾睇吓 👇</div>
+
+      <div class="ornaments">
+        <div class="ornament" role="button" tabindex="0" aria-expanded="false">
+          <div class="ornament-head">
+            <span>暖笠笠 🧣</span>
+            <span class="ornament-hint">撳開</span>
+          </div>
+          <div class="ornament-body">
+            唔好淨係掛住靚，記住注意保暖，唔好凍親啦！
+          </div>
         </div>
 
-        <p class="main-message">
-          希望嗰份來自德國嘅<span class="linden-highlight">菩提花香氣</span>，<br />
-          可以幫你趕走失眠，<br />
-          願你新一年日日都咁開心、順順利利，<br />
-          所有美好嘅事都會搵上你。
-        </p>
-
-        <div class="divider" aria-hidden="true">✦</div>
-
-        <!-- 3. INTERACTIVE ORNAMENTS -->
-        <p class="ornaments-hint">撳吓下面 3 個小吊飾，睇吓入面寫咗啲咩 👇</p>
-
-        <div class="ornaments-grid">
-          <button class="ornament-item" type="button" data-ornament="warm" aria-label="暖笠笠">
-            <span class="opened-dot" aria-hidden="true"></span>
-            <span class="ornament-icon">🧣</span>
-            <span class="ornament-label">暖笠笠</span>
-          </button>
-          <button class="ornament-item" type="button" data-ornament="charm" aria-label="幸運護身符">
-            <span class="opened-dot" aria-hidden="true"></span>
-            <span class="ornament-icon">🍀</span>
-            <span class="ornament-label">幸運護身符</span>
-          </button>
-          <button class="ornament-item" type="button" data-ornament="egg" aria-label="聖誕小彩蛋">
-            <span class="opened-dot" aria-hidden="true"></span>
-            <span class="ornament-icon">🎁</span>
-            <span class="ornament-label">聖誕小彩蛋</span>
-          </button>
+        <div class="ornament" role="button" tabindex="0" aria-expanded="false">
+          <div class="ornament-head">
+            <span>幸運護身符 🍀</span>
+            <span class="ornament-hint">撳開</span>
+          </div>
+          <div class="ornament-body">
+            大魔頭退散！祝你明年唔洗再見到大魔頭
+          </div>
         </div>
 
-        <div id="message-box" class="message-box">
-          輕輕撳上面其中一個吊飾 ✨
+        <div class="ornament" role="button" tabindex="0" aria-expanded="false">
+          <div class="ornament-head">
+            <span>聖誕小彩蛋 🎁</span>
+            <span class="ornament-hint">撳開</span>
+          </div>
+          <div class="ornament-body">
+            呢個留返畀你自己同聖誕老公公許願 ✨
+          </div>
         </div>
-        <p id="progress-note" class="progress-note">已拆開 0 / 3 個小吊飾</p>
-      </article>
+      </div>
 
-      <!-- 4. CLOSING MEETUP SECTION -->
-      <section class="meetup-card">
-        <p class="meetup-text">
-          跨年前你有冇邊日得閒再見呀？<br />
-          我 <span class="date-tag">28 號休息</span>，如果你得閒，<br />
-          我可以去搵你食餐飯 😊
-        </p>
-
-        <div class="meetup-buttons">
-          <button id="btn-yes" class="reply-btn primary" type="button">好呀，28 號食餐飯！</button>
-          <button id="btn-later" class="reply-btn secondary" type="button">睇吓邊日再夾！</button>
+      <div class="cta-box">
+        <p>跨年前你有冇邊日得閒再見呀？<br />我 <strong>28 號休息</strong>，如果你得閒，我可以去搵你食餐飯 😊</p>
+        <div class="cta-buttons">
+          <a id="waBtnYes" class="wa-btn primary" href="#" target="_blank" rel="noopener">
+            28 號食飯 OK 呀 🍽️
+          </a>
+          <a id="waBtnOther" class="wa-btn secondary" href="#" target="_blank" rel="noopener">
+            跨年前想約另一日 🗓️
+          </a>
         </div>
+      </div>
 
-        <div id="reply-card" class="reply-card" role="status"></div>
-      </section>
-
-      <footer class="footer-signature">
-        Merry Christmas 2026
-      </footer>
+      <div class="footer-note">Merry Christmas &amp; Happy New Year 2027 ✨</div>
     </section>
   </main>
 
   <script>
-    (() => {
-      // ================== 1. SUBTLE FALLING SNOW CANVAS ==================
-      const canvas = document.getElementById("snow-canvas");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
-      let flakes = [];
+    // WhatsApp 自動填寫連結（號碼只寫入連結，唔會顯示喺畫面）
+    const WHATSAPP_NUMBER = "85291656091";
 
-      function resizeSnow() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    function setupWhatsAppLinks() {
+      const msgYes = "平安夜快樂🎄 我 28 號得閒呀，可以一齊食餐飯！";
+      const msgOther = "平安夜快樂🎄 跨年前我想約另一日呀，睇吓邊日啱？";
+
+      const yesBtn = document.getElementById("waBtnYes");
+      const otherBtn = document.getElementById("waBtnOther");
+
+      yesBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgYes)}`;
+      otherBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgOther)}`;
+    }
+    setupWhatsAppLinks();
+
+    // 飄雪動畫
+    function createSnow() {
+      const container = document.getElementById("snow-container");
+      const symbols = ["❄", "•", "✦"];
+      for (let i = 0; i < 20; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = symbols[i % symbols.length];
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (8 + Math.random() * 10) + "px";
+        flake.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+        flake.style.animationDuration = (7 + Math.random() * 8) + "s";
+        flake.style.animationDelay = (-Math.random() * 10) + "s";
+        container.appendChild(flake);
+      }
+    }
+    createSnow();
+
+    // 單軌音樂盒音效（徹底防止重疊：停止舊音符＋Session ID 鎖定唯一計時器）
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let activeOsc = null;
+    let playSession = 0;
+
+    const melody = [
+      { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.7 },
+      { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.7 },
+      { f: 659.25, d: 0.35 }, { f: 783.99, d: 0.35 }, { f: 523.25, d: 0.5 }, { f: 587.33, d: 0.25 },
+      { f: 659.25, d: 1.0 }
+    ];
+    let noteIndex = 0;
+
+    function stopAudioEngine() {
+      playSession++;
+      if (melodyTimer !== null) {
+        clearTimeout(melodyTimer);
+        melodyTimer = null;
+      }
+      if (activeOsc) {
+        try {
+          activeOsc.stop();
+          activeOsc.disconnect();
+        } catch (e) {}
+        activeOsc = null;
+      }
+    }
+
+    function playNextNote(session) {
+      if (!isPlaying || !audioCtx || session !== playSession) return;
+      const note = melody[noteIndex % melody.length];
+      const now = audioCtx.currentTime;
+
+      if (activeOsc) {
+        try {
+          activeOsc.stop();
+          activeOsc.disconnect();
+        } catch (e) {}
+        activeOsc = null;
       }
 
-      function createFlakes() {
-        const count = Math.min(44, Math.floor(window.innerWidth / 9));
-        flakes = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 2.5 + 1.1,
-          vy: Math.random() * 0.45 + 0.25,
-          vx: (Math.random() - 0.5) * 0.28,
-          wobble: Math.random() * Math.PI * 2,
-          tint: Math.random() < 0.28
-            ? "rgba(200, 164, 100, 0.45)"
-            : "rgba(255, 255, 255, 0.85)"
-        }));
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(note.f, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + note.d * 0.95);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + note.d);
+      activeOsc = osc;
+
+      noteIndex++;
+      melodyTimer = setTimeout(() => playNextNote(session), note.d * 1000);
+    }
+
+    function updateMusicUI() {
+      document.getElementById("musicIcon").textContent = isPlaying ? "🔊" : "🎵";
+      document.getElementById("musicLabel").textContent = isPlaying ? "靜音" : "開聲";
+    }
+
+    function setMusicState(shouldPlay) {
+      if (shouldPlay === isPlaying) {
+        updateMusicUI();
+        return;
       }
 
-      function renderSnow() {
-        ctx.clearRect(0, 0, w, h);
-        for (const f of flakes) {
-          f.wobble += 0.012;
-          f.y += f.vy;
-          f.x += f.vx + Math.sin(f.wobble) * 0.2;
-          if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
-          if (f.x > w + 8) f.x = -8;
-          if (f.x < -8) f.x = w + 8;
-
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = f.tint;
-          ctx.fill();
-        }
-        requestAnimationFrame(renderSnow);
-      }
-
-      resizeSnow();
-      createFlakes();
-      renderSnow();
-      window.addEventListener("resize", () => { resizeSnow(); createFlakes(); });
-
-      // ================== 2. SOFT MUSIC BOX (WEB AUDIO API) ==================
-      let audioCtx = null;
-      let isMusicOn = false;
-      let noteTimer = null;
-      let noteIndex = 0;
-      const soundBtn = document.getElementById("sound-toggle");
-
-      // Soft Jingle Bells chimes [frequency Hz, duration sec]
-      const melody = [
-        [659.25, 0.30], [659.25, 0.30], [659.25, 0.56],
-        [659.25, 0.30], [659.25, 0.30], [659.25, 0.56],
-        [659.25, 0.30], [783.99, 0.30], [523.25, 0.40], [587.33, 0.22], [659.25, 0.68],
-        [698.46, 0.30], [698.46, 0.30], [698.46, 0.42], [698.46, 0.22],
-        [698.46, 0.30], [659.25, 0.30], [659.25, 0.30], [659.25, 0.22],
-        [659.25, 0.30], [587.33, 0.30], [587.33, 0.30], [659.25, 0.30], [587.33, 0.52], [783.99, 0.68],
-        [0, 0.5]
-      ];
-
-      function initAudio() {
+      if (shouldPlay) {
         if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
         }
-        if (audioCtx && audioCtx.state === "suspended") {
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") {
           audioCtx.resume();
         }
+        stopAudioEngine();
+        isPlaying = true;
+        noteIndex = 0;
+        const currentSession = playSession;
+        playNextNote(currentSession);
+      } else {
+        isPlaying = false;
+        stopAudioEngine();
       }
+      updateMusicUI();
+    }
 
-      function playChime(freq, dur) {
-        if (!audioCtx || freq <= 0) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const overtone = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const overGain = audioCtx.createGain();
+    document.getElementById("musicToggle").addEventListener("click", () => {
+      setMusicState(!isPlaying);
+    });
 
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
+    // 打開賀卡時自動播聲，右上角同步轉為「靜音」（單軌鎖定唔會重疊）
+    document.getElementById("openCardBtn").addEventListener("click", () => {
+      document.getElementById("coverSection").classList.add("hidden");
+      document.getElementById("cardSection").classList.add("visible");
+      setMusicState(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-        overtone.type = "triangle";
-        overtone.frequency.setValueAtTime(freq * 2, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.9);
-
-        overGain.gain.value = 0.12;
-
-        osc.connect(gain);
-        overtone.connect(overGain);
-        overGain.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + dur * 2);
-        overtone.stop(now + dur * 2);
-      }
-
-      function tickMusic() {
-        if (!isMusicOn) return;
-        const [freq, dur] = melody[noteIndex];
-        playChime(freq, dur);
-        noteIndex = (noteIndex + 1) % melody.length;
-        noteTimer = setTimeout(tickMusic, dur * 1000);
-      }
-
-      function startMusic() {
-        try {
-          initAudio();
-          if (isMusicOn) return;
-          isMusicOn = true;
-          soundBtn.textContent = "🔊";
-          tickMusic();
-        } catch (err) {
-          // Graceful fallback if audio is restricted
-        }
-      }
-
-      function stopMusic() {
-        isMusicOn = false;
-        soundBtn.textContent = "🔇";
-        if (noteTimer) {
-          clearTimeout(noteTimer);
-          noteTimer = null;
-        }
-      }
-
-      soundBtn.addEventListener("click", () => {
-        if (isMusicOn) stopMusic();
-        else startMusic();
-      });
-
-      // ================== 3. GOLD & SNOW SPARKLE BURST ==================
-      function burstSparkles(x, y, symbols, count = 16) {
-        for (let i = 0; i < count; i++) {
-          const el = document.createElement("span");
-          el.className = "sparkle-particle";
-          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-          const dist = 55 + Math.random() * 115;
-          el.style.left = `${x}px`;
-          el.style.top = `${y}px`;
-          el.style.fontSize = `${14 + Math.random() * 12}px`;
-          el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-          el.style.setProperty("--dy", `${Math.sin(angle) * dist - 40}px`);
-          el.style.setProperty("--rot", `${(Math.random() - 0.5) * 160}deg`);
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 1350);
-        }
-      }
-
-      // ================== 4. OPEN CARD FLOW ==================
-      const coverView = document.getElementById("cover-view");
-      const cardView = document.getElementById("card-view");
-      const envBtn = document.getElementById("envelope-btn");
-      const openBtn = document.getElementById("open-btn");
-      let isCardOpened = false;
-
-      function openCard() {
-        if (isCardOpened) return;
-        isCardOpened = true;
-        // Start chimes gently only if user already toggled music on
-        if (isMusicOn) {
-          initAudio();
-        }
-
-        const rect = envBtn.getBoundingClientRect();
-        envBtn.classList.add("opening");
-        burstSparkles(
-          rect.left + rect.width / 2,
-          rect.top + rect.height / 2,
-          ["✨", "❄️", "🎄", "⭐"],
-          18
-        );
-
-        setTimeout(() => {
-          coverView.classList.add("hidden");
-          cardView.style.display = "flex";
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              cardView.classList.add("visible");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            });
-          });
-        }, 620);
-      }
-
-      envBtn.addEventListener("click", openCard);
-      openBtn.addEventListener("click", openCard);
-
-      // ================== 5. INTERACTIVE ORNAMENTS ==================
-      const ornamentMessages = {
-        warm: "唔好淨係掛住靚，記住注意保暖，唔好凍親啦！",
-        charm: "大魔頭退散！祝你明年唔洗再見到大魔頭",
-        egg: "呢個留返畀你自己同聖誕老公公許願 ✨"
+    // 3 個吊飾互動
+    document.querySelectorAll(".ornament").forEach((item) => {
+      const toggle = () => {
+        const opened = item.classList.toggle("opened");
+        item.setAttribute("aria-expanded", opened ? "true" : "false");
       };
-
-      const ornamentBtns = document.querySelectorAll(".ornament-item");
-      const messageBox = document.getElementById("message-box");
-      const progressNote = document.getElementById("progress-note");
-      const openedSet = new Set();
-
-      ornamentBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-ornament");
-          openedSet.add(key);
-
-          ornamentBtns.forEach((b) => b.classList.remove("active", "bounce"));
-          btn.classList.add("opened", "active");
-          void btn.offsetWidth;
-          btn.classList.add("bounce");
-
-          messageBox.textContent = ornamentMessages[key];
-          messageBox.classList.remove("pop");
-          void messageBox.offsetWidth;
-          messageBox.classList.add("pop");
-
-          progressNote.textContent = openedSet.size === 3
-            ? "3 個小吊飾全部拆開晒啦 ✨"
-            : `已拆開 ${openedSet.size} / 3 個小吊飾`;
-
-          const rect = btn.getBoundingClientRect();
-          burstSparkles(
-            rect.left + rect.width / 2,
-            rect.top + rect.height / 2,
-            ["✨", "❄️", "⭐"],
-            9
-          );
-        });
+      item.addEventListener("click", toggle);
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
       });
-
-      // ================== 6. CLOSING MEETUP BUTTONS ==================
-      const btnYes = document.getElementById("btn-yes");
-      const btnLater = document.getElementById("btn-later");
-      const replyCard = document.getElementById("reply-card");
-
-      function showReply(text, isWarm, originBtn, symbols) {
-        const rect = originBtn.getBoundingClientRect();
-        burstSparkles(
-          rect.left + rect.width / 2,
-          rect.top + rect.height / 2,
-          symbols,
-          18
-        );
-        replyCard.textContent = text;
-        replyCard.classList.toggle("warm", isWarm);
-        replyCard.classList.remove("show");
-        void replyCard.offsetWidth;
-        replyCard.classList.add("show");
-      }
-
-      btnYes.addEventListener("click", () => {
-        showReply(
-          "太好啦 ✨ 到時 WhatsApp 再約時間同地點～",
-          true,
-          btnYes,
-          ["✨", "⭐", "❄️", "🎄"]
-        );
-      });
-
-      btnLater.addEventListener("click", () => {
-        showReply(
-          "冇問題呀 😊 你得閒再話我知邊日方便就得！",
-          false,
-          btnLater,
-          ["❄️", "✨", "⭐"]
-        );
-      });
-    })();
+    });
   </script>
 </body>
 </html>
