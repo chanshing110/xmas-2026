@@ -1,3 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>給 Emily 的平安夜小卡 🎄</title>
+
+  <!-- WhatsApp / Open Graph 分享預覽卡片 -->
+  <meta property="og:title" content="平安夜快樂 ✨ 給 Emily 的聖誕小卡" />
+  <meta property="og:description" content="整咗張好簡單嘅聖誕小卡畀你，得閒撳開睇吓呀 🎄" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FBF7F0" />
+
+  <style>
+    :root {
+      --bg-cream: #FBF7F0;
+      --card-white: #FFFFFF;
+      --pine: #2F4F3E;
+      --pine-soft: #EBF1EC;
+      --gold: #C29A5B;
+      --gold-soft: #F7F1E3;
+      --terracotta: #B86B52;
+      --text-main: #3A322C;
+      --text-muted: #766B62;
+      --border-soft: rgba(194, 154, 91, 0.28);
+      --shadow: 0 12px 32px rgba(47, 79, 62, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #FFFDF9 0%, #F6EFE2 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* 飄雪層 */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(194, 154, 91, 0.45);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
     @keyframes fall {
       to {
         transform: translateY(105dvh) rotate(360deg);
@@ -498,10 +567,11 @@
       setMusicState(!isPlaying);
     });
 
-    // 打開賀卡（預設靜音，撳右上角先開聲，唔會重疊亦唔會嚇親人）
+    // 打開賀卡時自動播聲，右上角同步轉為「靜音」（單軌鎖定唔會重疊）
     document.getElementById("openCardBtn").addEventListener("click", () => {
       document.getElementById("coverSection").classList.add("hidden");
       document.getElementById("cardSection").classList.add("visible");
+      setMusicState(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
